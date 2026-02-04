@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Socket.IO Test</title>
+</head>
+
+<body>
+    <h1>Socket.IO Connection Test</h1>
+    <div id="status">Checking connection...</div>
+    <div id="log"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const log = document.getElementById('log');
+        const status = document.getElementById('status');
+
+        function addLog(message) {
+            console.log(message);
+            log.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+        }
+
+        addLog('Starting connection test...');
+
+        if (typeof io === 'undefined') {
+            addLog('ERROR: Socket.IO library not loaded!');
+            status.textContent = 'Socket.IO library not loaded';
+            status.style.color = 'red';
+        } else {
+            addLog('Socket.IO library loaded successfully');
+
+            const socket = io();
+
+            socket.on('connect', () => {
+                addLog('✅ Connected to server!');
+                status.textContent = 'Connected';
+                status.style.color = 'green';
+            });
+
+            socket.on('connect_error', (error) => {
+                addLog('❌ Connection error: ' + error);
+                status.textContent = 'Connection failed';
+                status.style.color = 'red';
+            });
+
+            socket.on('disconnect', () => {
+                addLog('❌ Disconnected from server');
+                status.textContent = 'Disconnected';
+                status.style.color = 'red';
+            });
+        }
+    </script>
+</body>
+
+</html>

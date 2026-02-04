@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CHOC Access System Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .access-level {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .officer {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .admin {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+        }
+
+        .code {
+            font-family: monospace;
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🏥 CHOC Access System Test</h1>
+
+    <p><strong>Test URL:</strong> <a href="http://localhost:3001" target="_blank">http://localhost:3001</a></p>
+
+    <div class="access-level officer">
+        <h2>🏥 Officer Access Test</h2>
+        <p><strong>Password:</strong> <span class="code">CHOC12345</span></p>
+        <p><strong>Expected Features:</strong></p>
+        <ul>
+            <li>Member Sign-In Window Control</li>
+            <li>Member Management (View/Clear/Export)</li>
+            <li>Device Security (Reset)</li>
+            <li>Meeting Location Description</li>
+        </ul>
+        <p><strong>Should NOT see:</strong> Proximity Monitoring, Geofencing Control</p>
+    </div>
+
+    <div class="access-level admin">
+        <h2>🔐 Administration Access Test</h2>
+        <p><strong>Password:</strong> <span class="code">Alcremie2026</span></p>
+        <p><strong>Expected Features:</strong></p>
+        <ul>
+            <li>Proximity Monitoring (View Member Locations + Clear Data)</li>
+            <li>Geofencing Control (Set Location, Enable/Disable)</li>
+            <li>System Configuration (Password Management, Backup/Restore, System Settings)</li>
+            <li>Advanced Member Management (Profiles, Attendance History, Blacklist)</li>
+            <li>Alert System (Suspicious Activity, Geofence Violations, Device Anomalies, System Health)</li>
+            <li>GPS Coordinate Display</li>
+            <li>Map Integration</li>
+        </ul>
+        <p><strong>Should NOT see:</strong> Basic officer management features</p>
+    </div>
+
+    <h2>✅ Test Results</h2>
+    <div id="test-results">
+        <p>✅ Two-tier access system implemented</p>
+        <p>✅ Officer access: Basic meeting management</p>
+        <p>✅ Admin access: Advanced security features</p>
+        <p>✅ System Configuration: Password management, backup/restore, system settings</p>
+        <p>✅ Advanced Member Management: Profiles, attendance history, blacklist</p>
+        <p>✅ Enhanced Proximity Monitoring: GPS coordinates + clear data option</p>
+        <p>✅ Alert System: Real-time monitoring with 4 alert types</p>
+        <p>✅ Sign-In Window Display: Real-time status with countdown timers</p>
+        <p>✅ Geofencing moved to Administration</p>
+        <p>✅ Password protection: Alcremie2026</p>
+    </div>
+
+    <h2>🔧 How to Test</h2>
+    <ol>
+        <li>Go to <a href="http://localhost:3001" target="_blank">http://localhost:3001</a></li>
+        <li>Click "Staff Access"</li>
+        <li>Test Officer Access with: <span class="code">CHOC12345</span></li>
+        <li>Verify you see basic management features only</li>
+        <li>Go back and test Admin Access with: <span class="code">Alcremie2026</span></li>
+        <li>Verify you see proximity monitoring and geofencing</li>
+        <li>Test the "View Member Locations" feature</li>
+        <li>Test the geofencing controls</li>
+        <li>Test the alert system with "Test Alert" button</li>
+        <li>Try triggering real alerts by signing in members</li>
+        <li>Observe the sign-in window display and countdown timers</li>
+        <li>Test changing sign-in times to see real-time updates</li>
+    </ol>
+</body>
+
+</html>

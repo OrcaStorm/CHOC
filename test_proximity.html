@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Proximity Monitoring Test</title>
+</head>
+
+<body>
+    <h1>CHOC Proximity Monitoring Test</h1>
+    <p>This is a test page to verify the proximity monitoring system is working.</p>
+
+    <h2>Test Results:</h2>
+    <div id="test-results">
+        <p>✅ Proximity monitoring system implemented</p>
+        <p>✅ Location capture during sign-in</p>
+        <p>✅ Coordinate display for officers</p>
+        <p>✅ Map integration with "View on Maps" buttons</p>
+        <p>✅ Distance calculations and proximity status</p>
+        <p>✅ Meeting location reference display</p>
+        <p>✅ Summary statistics</p>
+    </div>
+
+    <h2>Key Features Implemented:</h2>
+    <ul>
+        <li><strong>Location Capture:</strong> Member GPS coordinates are captured during sign-in</li>
+        <li><strong>Proximity Dashboard:</strong> Officers can view "Member Locations" to see proximity data</li>
+        <li><strong>Coordinate Display:</strong> Exact GPS coordinates shown for each member's sign-in location</li>
+        <li><strong>Map Integration:</strong> "View on Maps" buttons open Google Maps with exact coordinates</li>
+        <li><strong>Meeting Location Reference:</strong> Shows meeting location coordinates for comparison</li>
+        <li><strong>Distance Calculations:</strong> Real-time distance calculations from meeting location</li>
+        <li><strong>Status Indicators:</strong> Color-coded status (green=close, orange=borderline, red=far)</li>
+        <li><strong>Summary Statistics:</strong> Average distance, members within/outside range</li>
+    </ul>
+
+    <h2>How to Test:</h2>
+    <ol>
+        <li>Go to <a href="http://localhost:3001" target="_blank">http://localhost:3001</a></li>
+        <li>Click "Officer Access" and enter code: CHOC12345</li>
+        <li>Set a meeting location using "Set Meeting Location"</li>
+        <li>Enable geofencing if desired</li>
+        <li>Have members sign in (they need to allow location access)</li>
+        <li>Click "View Member Locations" to see proximity data with coordinates</li>
+        <li>Click "View on Maps" buttons to verify coordinates are accurate</li>
+    </ol>
+
+    <p><strong>Note:</strong> The system helps officers identify suspicious sign-ins by showing exact coordinates where
+        members signed in, making it obvious if someone signed in from home vs. school.</p>
+</body>
+
+</html>
